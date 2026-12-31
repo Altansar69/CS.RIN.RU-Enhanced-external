@@ -4,6 +4,7 @@ const { JSDOM } = require("jsdom");
 
 const {
     addRinLinkToIGDB,
+    addRinLinkToPCGW,
     addRinLinkToIsThereAnyDeal,
     addWhenReady,
     extractRinTags,
@@ -40,6 +41,16 @@ function useDom(t, html, url) {
 
 test("builds the direct CS.RIN.RU app route", () => {
     assert.equal(getRinAppUrl("730"), "https://cs.rin.ru/app/730");
+});
+
+test("finds SteamDB links nested in the PCGamingWiki infobox", (t) => {
+    const document = useDom(t, `
+        <h1>Example Game</h1>
+        <div class="template-infobox-icons"><span>Links</span></div>
+        <div class="infobox-steamdb"><span><a href="https://steamdb.info/app/730/">SteamDB</a></span></div>
+    `, "https://www.pcgamingwiki.com/wiki/Example_Game");
+    addRinLinkToPCGW();
+    assert.ok(document.querySelector('a[href="https://cs.rin.ru/app/730"]'));
 });
 
 test("extracts Steam app IDs with or without a trailing slash", () => {

@@ -10,12 +10,13 @@ The Steam client can't reach cs.rin.ru from the page itself, so the plugin's Lua
 
 ## Installation
 
-1. Install [Millennium](https://steambrew.app/).
-2. From the **[latest release](../../../../releases/latest)**, download `com.altansar.csrinru.star`.
-3. Put it in `<Steam>\millennium\plugins\`.
-4. In Steam: **Millennium → Plugins**, enable **CS.RIN.RU Enhanced**, then restart Steam.
+**Tested with Millennium 3.8.0.**
 
-**Coming from the old folder version** (the `cs-rin-ru-enhanced` folder): close Steam, delete `<Steam>\millennium\plugins\cs-rin-ru-enhanced`, then install the `.star`. Your settings are kept.
+1. Install [Millennium](https://steambrew.app/).
+2. Build the plugin (see [Building](#building)). There is no prebuilt `.star` in the releases yet. The build puts `com.altansar.csrinru.star` in your local Millennium; if you were given the file instead, copy it to `<Steam>\millennium\plugins\`.
+3. In Steam: **Millennium → Plugins**, enable **CS.RIN.RU Enhanced**, then restart Steam.
+
+**Coming from the old folder version** (the `cs-rin-ru-enhanced` folder): close Steam, delete `<Steam>\millennium\plugins\cs-rin-ru-enhanced`, then build and install the `.star` as above. Your settings are kept.
 
 Settings (default tag, SteamDB and PCGamingWiki buttons) are in **Millennium → Plugins → CS.RIN.RU Enhanced** and saved in `%APPDATA%\CsRinRuEnhanced\settings.json`.
 
