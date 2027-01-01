@@ -4,7 +4,7 @@
 // @name:pt         CS.RIN.RU Melhorado (Externo)
 // @name:tr         Genişletilmiş CS.RIN.RU (Ek)
 // @namespace       https://github.com/Altansar69/CS.RIN.RU-Enhanced-external
-// @version         2.0.5
+// @version         2.0.6-beta.1
 // @description     Everything that concerns CS.RIN.RU - Steam Underground Community but does not act on the site.
 // @description:fr  Tout ce qui concerne CS.RIN.RU - Steam Underground Community mais qui n'agit pas sur le site.
 // @description:pt  Tudo o que diz respeito ao CS.RIN.RU - Steam Underground Community mas não age no site.
@@ -315,12 +315,13 @@ function getRinAppUrl(appId) {
 }
 
 function getRinTopic(appId, appName, callback) {
-    const rinAppUrl = getRinAppUrl(appId);
-    console.log(`Resolving CS.RIN.RU topic through ${rinAppUrl}`);
+    // Use redirect to avoid logging out the user in Firefox
+    const redirectUrl = `${RIN_ORIGIN}/forum/appid_redirect.php?appid=${appId}`;
+    console.log(`Resolving CS.RIN.RU topic through ${redirectUrl}`);
 
     GM_xmlhttpRequest({
         method: "GET",
-        url: rinAppUrl,
+        url: redirectUrl,
         onerror: function (error) {
             console.log("Unable to retrieve CS.RIN.RU tags", error);
             callback([]);
